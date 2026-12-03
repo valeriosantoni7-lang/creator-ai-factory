@@ -7,6 +7,7 @@ Three open tools from a one-person creator business about working and living in 
 | [`agents/`](agents/) | **AI factory**: a team of scheduled Claude agents (director, content, numbers, publishing, site check, comment drafts) coordinated through two shared files and a weekly measure → experiment → apply loop | Prompt templates + rules |
 | [`content-factory/`](content-factory/) | **Content factory**: data-driven vertical videos with [Remotion](https://www.remotion.dev): quiz, myth vs reality, POV story, animated Swiss map, news, A vs B, chart over time. One JSON in, one MP4 out | Working, 7 templates |
 | [`swiss-tools/`](swiss-tools/) | **Swiss net salary 2026**: social contributions + official withholding tax for all 26 cantons, a reusable JS engine and the parser that rebuilds the data every January | Working, tested |
+| [`skills/`](skills/) | **Swiss skills for AI assistants**: read a Swiss payslip line by line (with the 2026 and 2027 legal rates) and read a Swiss work reference (coded wording, missing parts, correction request). Plain `SKILL.md` files | Ready |
 
 ## Why
 
@@ -23,6 +24,10 @@ npm run render -- examples/compare.json                    # → out/compare.mp4
 cd swiss-tools/net-salary && node test.js                  # reference checks
 python3 -m http.server 8000                                # open http://localhost:8000
 ```
+
+## Skills
+
+Copy a folder from [`skills/`](skills/) into `~/.claude/skills/` for Claude Code, or zip it and upload it as a skill in Claude. Each `SKILL.md` is plain Markdown, so other assistants can use it as a prompt too.
 
 ## Good to know
 
