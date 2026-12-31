@@ -66,7 +66,7 @@ def leggi(file):
 
 def main():
     cartella = sys.argv[1]
-    anno = sys.argv[2] if len(sys.argv) > 2 else "2026"
+    anno = sys.argv[2] if len(sys.argv) > 2 else "2027"
     uscita = os.path.join(OUT, f"qst-{anno}")
     os.makedirs(uscita, exist_ok=True)
     riepilogo = {}

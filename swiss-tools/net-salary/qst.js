@@ -1,5 +1,5 @@
 /*
- * Swiss net salary engine (2026): social contributions + withholding tax (Quellensteuer /
+ * Swiss net salary engine (2027): social contributions + withholding tax (Quellensteuer /
  * impôt à la source) for all 26 cantons, from the official ESTV tariff files.
  * Works in the browser (window.SwissNet) and in Node (require("./qst.js")).
  * General information, not tax advice.
@@ -8,7 +8,19 @@
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.SwissNet = factory();
 })(typeof self !== "undefined" ? self : this, function () {
-  // 2026 values: AHV/IV information centre (leaflets 2.01 and 2.08) and FSIO amounts valid from 1 January 2026.
+  // 2027: ESTV tariffs 2027 and 2nd pillar amounts (FSIO) valid from 1 January 2027. The contribution rates and the
+  // unemployment ceiling are the 2026 ones: to be checked again when the 2027 AHV/IV leaflets (2.01, 2.08) are out.
+  var Y2027 = {
+    ahv: 0.053, // OASI/DI/APG employee share
+    alv: 0.011, // unemployment insurance, up to the ceiling
+    alvCeiling: 148200,
+    bvgThreshold: 23040, // 2nd pillar entry threshold
+    bvgCoordination: 26880,
+    bvgMax: 92160,
+    bvgMinCoordinated: 3840,
+    bvgCredits: { "18": 0, "25": 0.07, "35": 0.1, "45": 0.15, "55": 0.18 }, // by age band, split 50/50
+  };
+  // 2026 values, for comparison: pass them as the third argument with the files in data/qst-2026.
   var Y2026 = {
     ahv: 0.053, // OASI/DI/APG employee share
     alv: 0.011, // unemployment insurance, up to the ceiling
@@ -58,7 +70,7 @@
    *   other (% of gross, default 0), bvg (% of gross, or null for the legal minimum) }
    */
   function calculate(d, x, P) {
-    P = P || Y2026;
+    P = P || Y2027;
     var code = tariffCode(d, x); if (!code) return null;
     var t = d.t[code], S = x.gross, n = x.payments || 12, m = S / n;
     var base = Math.min(S, P.alvCeiling);
@@ -78,5 +90,5 @@
     return { tariff: code, rate: rN, rate13: rD, month: month(m, qN), december: n === 13 ? month(2 * m, qD) : null, year: year, annualModel: d.annuale };
   }
 
-  return { Y2026: Y2026, CANTONS: CANTONS, expand: expand, rateFor: rateFor, tariffCode: tariffCode, calculate: calculate };
+  return { Y2027: Y2027, Y2026: Y2026, CANTONS: CANTONS, expand: expand, rateFor: rateFor, tariffCode: tariffCode, calculate: calculate };
 });
