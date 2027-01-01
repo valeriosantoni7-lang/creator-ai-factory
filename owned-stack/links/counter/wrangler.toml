@@ -1,0 +1,10 @@
+# Copy out/targets.json next to this file before you deploy.
+name = "link-counter"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "link-counter"
+database_id = "REPLACE_WITH_YOUR_ID"
+# Secret: npx wrangler secret put STATS_KEY

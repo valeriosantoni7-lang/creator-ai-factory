@@ -1,12 +1,13 @@
 # creator-ai-factory
 
-Three open tools from a one-person creator business about working and living in Switzerland, shared as a starting point for your own.
+Open tools from a one-person creator business about working and living in Switzerland, shared as a starting point for your own.
 
 | Folder | What it is | Status |
 |---|---|---|
 | [`agents/`](agents/) | **AI factory**: a team of scheduled Claude agents (director, content, numbers, publishing, site check, comment drafts) coordinated through two shared files and a weekly measure → experiment → apply loop | Prompt templates + rules |
 | [`content-factory/`](content-factory/) | **Content factory**: data-driven vertical videos with [Remotion](https://www.remotion.dev): quiz, myth vs reality, POV story, animated Swiss map, news, A vs B, chart over time. One JSON in, one MP4 out | Working, 7 templates |
 | [`swiss-tools/`](swiss-tools/) | **Swiss net salary 2026**: social contributions + official withholding tax for all 26 cantons, a reusable JS engine and the parser that rebuilds the data every January | Working, tested |
+| [`owned-stack/`](owned-stack/) | **Owned stack**: a link-in-bio page without tracking and a small newsletter system (confirmation, sequence, one-click unsubscribe, erasure), off by default and with an outbox to read every email first | Tested locally, not yet run in production |
 | [`skills/`](skills/) | **Swiss skills for AI assistants**: read a Swiss payslip line by line (with the 2026 and 2027 legal rates) and read a Swiss work reference (coded wording, missing parts, correction request). Plain `SKILL.md` files | Ready |
 
 ## Why

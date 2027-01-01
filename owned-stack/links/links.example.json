@@ -1,0 +1,19 @@
+{
+  "lang": "en",
+  "url": "https://example.com/links",
+  "name": "Your Name",
+  "bio": "One sentence: who you help, with what.",
+  "avatar": "",
+  "accent": "#C81E28",
+  "counter": "",
+  "sections": [
+    { "title": "", "links": [
+      { "id": "guide", "label": "Get the free guide", "note": "16 pages, no spam", "url": "https://example.com/guide", "featured": true }
+    ] },
+    { "title": "Work with me", "links": [
+      { "id": "call", "label": "1:1 call", "note": "One hour about your case", "url": "https://example.com/call" },
+      { "id": "launch", "label": "Launch week offer", "note": "Shows up and disappears by itself", "url": "https://example.com/offer", "from": "2030-01-10", "until": "2030-01-17" }
+    ] }
+  ],
+  "footer": "Affiliate links, if any, are marked here."
+}

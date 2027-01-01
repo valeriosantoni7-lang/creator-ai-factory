@@ -1,0 +1,28 @@
+name = "newsletter"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+MODE = "outbox"        # "live" really sends. Leave it here until you have read your own emails in the outbox.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "newsletter"
+database_id = "REPLACE_WITH_YOUR_ID"
+
+# At most 5 sign-ups a minute from the same connection
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# To send with Cloudflare Email Service:
+# [[send_email]]
+# name = "EMAIL"
+#
+# Secrets, never in a file: npx wrangler secret put SECRET · npx wrangler secret put ADMIN_KEY (at least 32 random characters each)
