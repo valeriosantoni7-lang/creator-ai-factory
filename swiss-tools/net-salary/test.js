@@ -1,8 +1,8 @@
 // Reference checks: node test.js
 const fs = require("fs");
 const path = require("path");
-const { expand, calculate, CANTONS } = require("./qst.js");
-const load = (kt) => expand(JSON.parse(fs.readFileSync(path.join(__dirname, "data/qst-2026", kt.toLowerCase() + ".json"), "utf-8")));
+const { expand, calculate, CANTONS, Y2026 } = require("./qst.js");
+const load = (kt, year = 2027) => expand(JSON.parse(fs.readFileSync(path.join(__dirname, `data/qst-${year}`, kt.toLowerCase() + ".json"), "utf-8")));
 
 let fail = 0;
 const check = (name, got, want, tol) => {
@@ -13,8 +13,13 @@ const check = (name, got, want, tol) => {
 
 // Single, 80,000 CHF, 12 payments, age 25-34, no church tax, Zurich.
 const zh = calculate(load("ZH"), { gross: 80000, payments: 12, age: "25", situation: "A", children: 0, church: false });
-check("ZH withholding rate %", zh.rate * 100, 7.46, 0.005);
-check("ZH net per month", zh.month.net, 5507, 1);
+check("ZH withholding rate %", zh.rate * 100, 7.15, 0.005);
+check("ZH net per month", zh.month.net, 5528, 1);
+
+// Geneva (annual model), and last year's tables still give last year's result.
+const same = { gross: 80000, payments: 12, age: "25", situation: "A", children: 0, church: false };
+check("GE net per month", calculate(load("GE"), same).month.net, 5276, 1);
+check("ZH net per month, 2026 tables", calculate(load("ZH", 2026), same, Y2026).month.net, 5507, 1);
 
 // Every canton returns a result for the most common cases.
 for (const kt of CANTONS) {

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Swiss Net Salary 2026</title>
-<meta name="description" content="Net salary in Switzerland for people taxed at source: 2026 contributions and withholding tax for all 26 cantons. Runs in your browser."/>
+<title>Swiss Net Salary 2027</title>
+<meta name="description" content="Net salary in Switzerland for people taxed at source: social contributions and 2027 withholding tax for all 26 cantons. Runs in your browser."/>
 <style>
   :root{--bg:#F7F6F3;--surface:#fff;--text:#121212;--text2:#4A4A4A;--text3:#6B6B6B;--line:#E5E2DC;--accent:#3B5BDB;--accent-d:#2B44A8;--net:#15803D;--r:16px;
     --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -44,8 +44,8 @@
 </head>
 <body>
 <main>
-  <h1>Your net salary in Switzerland, 2026</h1>
-  <p class="lead">For people taxed at source (for example with a B permit): social contributions and the official 2026 withholding tax of your canton. Everything runs in your browser; nothing is sent anywhere.</p>
+  <h1>Your net salary in Switzerland, 2027</h1>
+  <p class="lead">For people taxed at source (for example with a B permit): social contributions and the official 2027 withholding tax of your canton. Everything runs in your browser; nothing is sent anywhere.</p>
 
   <div class="box">
     <h2>1 · Gross salary</h2>
@@ -91,9 +91,9 @@
     <div class="wrap"><table id="cmp" hidden><thead><tr><th>Canton</th><th>Rate</th><th>Net per month</th><th>Net per year</th></tr></thead><tbody></tbody></table></div>
   </div>
 
-  <p class="note"><b>Included:</b> OASI/DI/APG 5.3%, unemployment 1.1% up to CHF 148,200, non-occupational accident insurance, 2nd pillar at the legal minimum and the 2026 withholding tax. <b>Not included:</b> family allowances, bonuses, health insurance premiums (paid separately). Not for C permit holders or cross-border commuters. From CHF 120,000 gross a year a tax return is mandatory and the final tax may differ. <b>An estimate, not tax advice.</b></p>
+  <p class="note"><b>Included:</b> OASI/DI/APG 5.3%, unemployment 1.1% up to CHF 148,200, non-occupational accident insurance, 2nd pillar at the legal minimum and the 2027 withholding tax. <b>Not included:</b> family allowances, bonuses, health insurance premiums (paid separately). Not for C permit holders or cross-border commuters. From CHF 120,000 gross a year a tax return is mandatory and the final tax may differ. <b>An estimate, not tax advice.</b></p>
 
-  <footer>Data: Swiss Federal Tax Administration (ESTV), withholding tax tariffs 2026; AHV/IV information centre; FSIO. Original tool: <a href="https://valerioswiss.com/strumenti/calcolatore-stipendio-netto">valerioswiss.com</a>. MIT licence.</footer>
+  <footer>Data: Swiss Federal Tax Administration (ESTV), withholding tax tariffs 2027; AHV/IV information centre; FSIO. Original tool: <a href="https://valerioswiss.com/strumenti/calcolatore-stipendio-netto">valerioswiss.com</a>. MIT licence.</footer>
 </main>
 <script src="qst.js"></script>
 <script>
@@ -105,7 +105,7 @@
   var num = function (id, def) { var v = parseFloat($(id).value); return isFinite(v) ? v : def; };
   var cache = {};
   function load(kt) {
-    if (!cache[kt]) cache[kt] = fetch("data/qst-2026/" + kt.toLowerCase() + ".json")
+    if (!cache[kt]) cache[kt] = fetch("data/qst-2027/" + kt.toLowerCase() + ".json")
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(SwissNet.expand).catch(function (e) { delete cache[kt]; throw e; });
     return cache[kt];
